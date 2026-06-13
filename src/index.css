@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap');
+
+@theme {
+  --color-optiq-bg: #F5F2EC;
+  --color-optiq-ink: #111111;
+  --color-optiq-muted: #646464;
+  --color-optiq-surface: #FFFFFF;
+  --color-optiq-border: rgba(0, 0, 0, 0.08);
+  --color-optiq-accent: #1F1F1F;
+  --color-optiq-success: #4A6353;
+  --color-optiq-warning: #8C6A2B;
+
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-optiq-bg);
+  color: var(--color-optiq-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
