@@ -1,27 +1,42 @@
 import { motion } from 'motion/react';
+import { useNavigate } from 'react-router-dom';
 
 export default function FinalCTA() {
+  const navigate = useNavigate();
+
   return (
-    <section className="py-24 md:py-32 w-full border-t border-optiq-border/50 bg-optiq-surface mt-10 rounded-sm mb-12">
+    <section className="py-24 md:py-32 w-full mt-10 mb-12">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 0.6 }}
-        className="max-w-[720px] mx-auto text-center px-4"
+        className="max-w-[1000px] mx-auto bg-ink-black rounded-3xl shadow-level-2 py-20 px-8 sm:px-12 md:px-20 text-center relative overflow-hidden"
       >
-        <h2 className="text-4xl sm:text-5xl md:text-6xl font-display italic font-light leading-[1.1] tracking-tight mb-16">
-          <span className="text-optiq-ink block mb-4">You run the business.</span>
-          <span className="text-optiq-muted block">We keep your online presence running.</span>
-        </h2>
-        
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mt-12">
-          <button className="px-10 py-5 bg-optiq-ink text-optiq-bg text-xs md:text-sm items-center justify-center flex font-bold tracking-[0.2em] uppercase transition-colors duration-400 border border-optiq-ink hover:bg-transparent hover:text-optiq-ink">
-            Book Consultation
-          </button>
-          <button className="px-10 py-5 border border-optiq-border bg-transparent text-optiq-ink text-xs md:text-sm items-center justify-center flex font-bold tracking-[0.2em] uppercase hover:bg-optiq-ink hover:border-optiq-ink hover:text-optiq-bg transition-colors duration-400">
-            Request Website Audit
-          </button>
+        {/* Soft decorative background fade */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#2A2A28] to-ink-black opacity-80 mix-blend-overlay"></div>
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-optiq-gold/10 rounded-full blur-[80px] -mr-32 -mt-32"></div>
+
+        <div className="relative z-10">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight mb-12 text-white leading-[1.1] uppercase">
+            <span className="block mb-4 text-white/90">You run the business.</span>
+            <span className="block text-white">We keep your online presence running.</span>
+          </h2>
+          
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mt-12">
+            <button 
+              onClick={() => navigate('/contact')}
+              className="w-full sm:w-auto px-8 py-4 bg-white text-ink-black text-[16px] items-center justify-center flex font-medium transition-transform duration-300 rounded-full hover:scale-[0.98] cursor-pointer border-[1.5px] border-white"
+            >
+              Book Consultation
+            </button>
+            <button 
+              onClick={() => navigate('/contact')}
+              className="w-full sm:w-auto px-8 py-4 bg-transparent text-white text-[16px] items-center justify-center flex font-medium hover:bg-white/10 transition-colors duration-300 cursor-pointer rounded-full border-[1.5px] border-white"
+            >
+              Request Website Audit
+            </button>
+          </div>
         </div>
       </motion.div>
     </section>
