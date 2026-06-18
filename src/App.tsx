@@ -1,3 +1,4 @@
+// Force TS Server index refresh
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Header from "./components/Header";
