@@ -25,16 +25,23 @@ export default function FinalCTA() {
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mt-12">
             <button 
-              onClick={() => navigate('/contact')}
+              onClick={() => {
+                const element = document.getElementById('calendly-booking');
+                if (element) {
+                  element.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  navigate('/contact');
+                }
+              }}
               className="w-full sm:w-auto px-8 py-4 bg-white text-ink-black text-[16px] items-center justify-center flex font-medium transition-transform duration-300 rounded-full hover:scale-[0.98] cursor-pointer border-[1.5px] border-white"
             >
-              Book Consultation
+              Book a Call (Calendly)
             </button>
             <button 
-              onClick={() => navigate('/contact')}
+              onClick={() => navigate('/work')}
               className="w-full sm:w-auto px-8 py-4 bg-transparent text-white text-[16px] items-center justify-center flex font-medium hover:bg-white/10 transition-colors duration-300 cursor-pointer rounded-full border-[1.5px] border-white"
             >
-              Request Website Audit
+              See Our Work →
             </button>
           </div>
         </div>

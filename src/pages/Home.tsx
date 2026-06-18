@@ -7,6 +7,8 @@ import WhyChoose from "../components/WhyChoose";
 import Faq from "../components/Faq";
 import FinalCTA from "../components/FinalCTA";
 import AnimatedContent from "../components/AnimatedContent";
+import TrustedBy from "../components/TrustedBy";
+import BookCallWidget from "../components/BookCallWidget";
 
 export default function Home() {
   return (
@@ -21,6 +23,10 @@ export default function Home() {
             <TrustLedger />
           </AnimatedContent>
         </div>
+      </div>
+
+      <div id="section-trusted-by" className="relative z-10">
+        <TrustedBy />
       </div>
 
       <div id="section-timeline" className="relative z-10">
@@ -39,9 +45,14 @@ export default function Home() {
         <Faq />
       </div>
 
+      <div id="section-booking-call" className="relative z-10">
+        <BookCallWidget />
+      </div>
+
       <div id="section-cta" className="relative z-10">
         <FinalCTA />
       </div>
     </div>
   );
 }
+

@@ -1,7 +1,9 @@
 import { NavLink } from 'react-router-dom';
+import { useCurrency } from '../context/CurrencyContext';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const { currency, setCurrency } = useCurrency();
   
   return (
     <footer className="w-full bg-ink-black text-white pt-24 pb-[148px] px-6 sm:px-8 md:px-[100px] mt-32 flex flex-col gap-16">
@@ -49,7 +51,8 @@ export default function Footer() {
             Resources
           </h4>
           <ul className="space-y-4 text-[14px] font-[450]">
-            <li><NavLink to="/process" className="hover:text-light-orange transition-colors">Operations Manual<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><NavLink to="/blog" className="hover:text-light-orange transition-colors">Blog Insights<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><a href="/#section-faq" className="hover:text-light-orange transition-colors">FAQ / Inquiries<span className="text-xs ml-1">↗</span></a></li>
             <li><NavLink to="/process" className="hover:text-light-orange transition-colors">Standard Protocols<span className="text-xs ml-1">↗</span></NavLink></li>
             <li><NavLink to="/about" className="hover:text-light-orange transition-colors">Partner Network<span className="text-xs ml-1">↗</span></NavLink></li>
           </ul>
@@ -94,9 +97,26 @@ export default function Footer() {
           <NavLink to="/" className="hover:underline">Privacy Choices</NavLink>
         </div>
 
-        {/* Locale & Social */}
+        {/* Locale & Social & Currency */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 w-full lg:w-auto">
           
+          {/* Currency Toggle Pill */}
+          <div className="flex items-center gap-1 border border-white/20 rounded-full p-1 bg-white/5 shrink-0">
+            {(['INR', 'USD', 'GBP'] as const).map((code) => (
+              <button
+                key={code}
+                onClick={() => setCurrency(code)}
+                className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+                  currency === code
+                    ? 'bg-white text-ink-black shadow-sm'
+                    : 'text-white/60 hover:text-white'
+                }`}
+              >
+                {code}
+              </button>
+            ))}
+          </div>
+
           {/* Country/Language Selector Pill */}
           <button className="flex items-center justify-between gap-4 border border-white/40 radius-pill px-6 py-2 text-[14px] text-white hover:bg-white/10 transition-colors w-full sm:w-auto">
             <span>India - English</span>

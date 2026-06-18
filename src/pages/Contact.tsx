@@ -148,9 +148,13 @@ export default function Contact() {
            <div className="bg-lifted-cream radius-stadium p-8 shadow-level-1 mt-12 relative overflow-hidden">
              <div className="absolute top-0 right-0 w-32 h-32 bg-canvas-cream radius-circle -mr-10 -mt-10 opacity-50"></div>
              <h4 className="text-[14px] uppercase tracking-[0.04em] font-bold text-slate-gray mb-4 relative z-10">SLA Notice</h4>
-             <p className="text-[16px] text-ink-black font-[450] leading-[1.5] relative z-10">
+             <p className="text-[16px] text-ink-black font-[450] leading-[1.5] relative z-10 mb-4">
                All consultation requests are reviewed by a senior operations manager. Expected response time is &lt; 4 hours during standard operational windows.
              </p>
+             <div className="text-[13px] text-optiq-gold-dark font-semibold uppercase tracking-wider relative z-10 flex items-center gap-1.5 border-t border-black/5 pt-4">
+               <span className="w-2 h-2 rounded-full bg-optiq-gold animate-pulse"></span>
+               We work across IST / GMT / EST
+             </div>
            </div>
         </AnimatedContent>
       </div>

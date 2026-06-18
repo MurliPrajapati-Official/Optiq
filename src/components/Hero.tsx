@@ -12,14 +12,25 @@ export default function Hero() {
 
         <div className="relative z-10 w-full max-w-4xl text-center flex flex-col items-center">
           
-          {/* Eyebrow Label */}
+          {/* Onboarding Badge & Eyebrow Label */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="flex items-center eyebrow text-white/80 mb-6"
+            className="flex flex-col items-center gap-4 mb-6"
           >
-            <span className="eyebrow-dot">•</span> DIGITAL SOLUTION AGENCY
+            {/* Pulsing Badge */}
+            <div className="flex items-center gap-2 px-4 py-1.5 bg-optiq-gold/10 border border-optiq-gold/30 rounded-full text-xs font-semibold text-optiq-gold tracking-wider uppercase shadow-sm">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-optiq-gold opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-optiq-gold"></span>
+              </span>
+              7-Day Onboarding, Guaranteed
+            </div>
+
+            <div className="flex items-center eyebrow text-white/80">
+              <span className="eyebrow-dot">•</span> DIGITAL SOLUTION AGENCY
+            </div>
           </motion.div>
 
           <motion.h1 
@@ -53,11 +64,26 @@ export default function Hero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
+            className="flex flex-col items-center gap-4 w-full"
           >
-            {/* Primary Outlined Pill (on dark background) */}
-            <NavLink to="/contact" className="inline-block bg-white text-ink-black radius-button px-6 py-3 font-medium hover:bg-canvas-cream transition-colors border-[1.5px] border-white">
-              Request Consultation
-            </NavLink>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full sm:w-auto">
+              <NavLink 
+                to="/contact" 
+                className="w-full sm:w-auto text-center inline-block bg-white text-ink-black radius-button px-8 py-3.5 font-medium hover:bg-canvas-cream transition-all border-[1.5px] border-white cursor-pointer shadow-level-1 hover:scale-[0.98]"
+              >
+                Get a Free Strategy Call
+              </NavLink>
+              <NavLink 
+                to="/work" 
+                className="w-full sm:w-auto text-center inline-block bg-transparent text-white radius-button px-8 py-3.5 font-medium hover:bg-white/10 transition-all border-[1.5px] border-white cursor-pointer hover:scale-[0.98]"
+              >
+                See Our Work →
+              </NavLink>
+            </div>
+            
+            <span className="text-white/60 text-xs sm:text-sm font-medium tracking-wide mt-2">
+              No commitment. Reply in 2 hrs.
+            </span>
           </motion.div>
         </div>
       </div>

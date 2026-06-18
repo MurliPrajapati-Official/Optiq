@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 const outcomes = [
   { label: "Response & Execution SLA", value: "Under 2 Hours" },
   { label: "Active Managed Accounts", value: "45 Clients" },
-  { label: "System Status", value: "All Systems Nominal" },
+  { label: "System Status", value: "100% Uptime This Month" },
 ];
 
 const maintenanceLog = [

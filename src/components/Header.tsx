@@ -1,24 +1,27 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { NavLink } from 'react-router-dom';
 import { useState } from 'react';
+import { useCurrency, CurrencyCode } from '../context/CurrencyContext';
 
 const navLinks = [
   { to: "/", label: "Home", end: true },
-  { to: "/management", label: "Management" },
   { to: "/services", label: "Services" },
   { to: "/work", label: "Work" },
-  { to: "/process", label: "Process" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/blog", label: "Blog" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" }
 ];
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const { currency, setCurrency } = useCurrency();
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     isActive
-      ? "text-ink-black font-medium px-2"
-      : "text-ink-black font-medium hover:text-signal-orange transition-colors px-2";
+      ? "text-ink-black font-semibold px-2"
+      : "text-ink-black/70 font-medium hover:text-signal-orange transition-colors px-2";
 
   return (
     <>
@@ -45,7 +48,7 @@ export default function Header() {
           </div>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex flex-1 justify-center gap-x-12 text-[16px] tracking-tight">
+          <nav className="hidden lg:flex flex-1 justify-center gap-x-8 xl:gap-x-10 text-[16px] tracking-tight">
             {navLinks.map((link) => (
               <NavLink key={link.to} to={link.to} className={linkClass} end={link.end}>
                 {link.label}
@@ -53,16 +56,49 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Search/Menu Icons */}
-          <div className="flex items-center gap-4">
-            <button className="w-12 h-12 radius-circle hover:bg-black/5 flex items-center justify-center transition-colors text-ink-black">
+          {/* Search/Menu Icons & Currency Dropdown */}
+          <div className="flex items-center gap-3 md:gap-4">
+            
+            {/* Custom Currency Selector Dropdown */}
+            <div className="relative">
+              <button 
+                onClick={() => setShowDropdown(!showDropdown)}
+                className="flex items-center gap-1.5 px-3 py-1.5 border border-black/10 hover:border-black/30 rounded-full text-xs font-semibold text-ink-black hover:bg-black/5 transition-colors cursor-pointer"
+              >
+                <span>{currency === 'INR' ? '₹ INR' : currency === 'USD' ? '$ USD' : '£ GBP'}</span>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`transform transition-transform duration-200 ${showDropdown ? 'rotate-180' : ''}`}><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              
+              {showDropdown && (
+                <>
+                  <div className="fixed inset-0 z-40" onClick={() => setShowDropdown(false)}></div>
+                  <div className="absolute right-0 mt-2 w-32 bg-white border border-black/10 rounded-xl shadow-level-2 py-1.5 z-50">
+                    {(['INR', 'USD', 'GBP'] as CurrencyCode[]).map((code) => (
+                      <button
+                        key={code}
+                        onClick={() => {
+                          setCurrency(code);
+                          setShowDropdown(false);
+                        }}
+                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-black/5 transition-colors flex items-center justify-between ${currency === code ? 'text-optiq-gold font-bold' : 'text-slate-gray'}`}
+                      >
+                        <span>{code === 'INR' ? '₹ INR' : code === 'USD' ? '$ USD' : '£ GBP'}</span>
+                        {currency === code && <span className="w-1.5 h-1.5 rounded-full bg-optiq-gold"></span>}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+
+            <button className="w-10 h-10 md:w-12 md:h-12 radius-circle hover:bg-black/5 flex items-center justify-center transition-colors text-ink-black">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
             </button>
             <button 
-              className="lg:hidden w-12 h-12 radius-circle hover:bg-black/5 flex items-center justify-center transition-colors text-ink-black"
+              className="lg:hidden w-10 h-10 md:w-12 md:h-12 radius-circle hover:bg-black/5 flex items-center justify-center transition-colors text-ink-black"
               onClick={() => setMobileOpen(true)}
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -113,6 +149,27 @@ export default function Header() {
                   </svg>
                 </NavLink>
               ))}
+              <div className="w-full h-[1px] bg-black/10 my-4"></div>
+              
+              {/* Mobile Currency Swapper */}
+              <div className="flex flex-col gap-3">
+                <span className="text-xs uppercase tracking-wider font-bold text-slate-gray">Select Currency</span>
+                <div className="flex gap-2">
+                  {(['INR', 'USD', 'GBP'] as CurrencyCode[]).map((code) => (
+                    <button
+                      key={code}
+                      onClick={() => {
+                        setCurrency(code);
+                        setMobileOpen(false);
+                      }}
+                      className={`flex-1 py-3 text-sm font-semibold rounded-xl border text-center transition-colors ${currency === code ? 'border-optiq-gold bg-optiq-gold-light/20 text-optiq-gold-dark' : 'border-black/10 text-slate-gray'}`}
+                    >
+                      {code}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              
               <div className="w-full h-[1px] bg-black/10 my-4"></div>
               <NavLink to="/contact" className="text-xl text-ink-black hover:text-signal-orange" onClick={() => setMobileOpen(false)}>
                 Support & Contact
