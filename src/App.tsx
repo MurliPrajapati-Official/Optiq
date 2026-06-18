@@ -1,5 +1,9 @@
-import { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -10,24 +14,12 @@ import Process from "./pages/Process";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 
-// Component to scroll window to top on route navigation change
-function ScrollToTop() {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-
-  return null;
-}
-
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
-      <main className="w-full min-h-screen bg-canvas-cream text-ink-black flex flex-col font-sans selection:bg-signal-orange selection:text-white relative">
+      <main className="w-full min-h-screen bg-optiq-bg font-sans selection:bg-optiq-accent selection:text-optiq-bg flex flex-col">
         <Header />
-        <div className="flex-1 w-full pt-28">
+        <div className="flex-1">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/management" element={<Management />} />
@@ -43,4 +35,3 @@ export default function App() {
     </BrowserRouter>
   );
 }
-

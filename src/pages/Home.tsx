@@ -1,47 +1,27 @@
 import Hero from "../components/Hero";
 import Timeline from "../components/Timeline";
 import DigitalMap from "../components/DigitalMap";
+import ActivityFeed from "../components/ActivityFeed";
 import TrustLedger from "../components/TrustLedger";
 import IndustryExplorer from "../components/IndustryExplorer";
-import WhyChoose from "../components/WhyChoose";
-import Faq from "../components/Faq";
 import FinalCTA from "../components/FinalCTA";
-import AnimatedContent from "../components/AnimatedContent";
 
 export default function Home() {
   return (
-    <div id="home-page-container" className="w-full mx-auto px-6 sm:px-8 md:px-24 pb-20 relative">
-      <div id="section-hero" className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16 items-stretch mt-8 mb-32 relative z-10 pl-6">
-        <AnimatedContent distance={150} direction="horizontal" reverse={true} duration={0.8} delay={0.1} className="lg:col-span-7 flex flex-col min-h-[500px]">
+    <div className="w-full max-w-[1200px] mx-auto px-8 md:px-24 pb-20">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16 items-stretch mt-8 mb-32">
+        <div className="lg:col-span-7 flex flex-col min-h-[500px]">
           <Hero />
           <DigitalMap />
-        </AnimatedContent>
-        <div className="lg:col-span-5 pt-4 lg:pt-0 h-full">
-          <AnimatedContent distance={150} direction="horizontal" duration={0.8} delay={0.1} className="h-full flex flex-col">
-            <TrustLedger />
-          </AnimatedContent>
+        </div>
+        <div className="lg:col-span-5 flex flex-col pt-4 lg:pt-0 h-full">
+          <TrustLedger />
+          <ActivityFeed />
         </div>
       </div>
-
-      <div id="section-timeline" className="relative z-10">
-        <Timeline />
-      </div>
-
-      <div id="section-explorer" className="relative z-10">
-        <IndustryExplorer />
-      </div>
-
-      <div id="section-why-choose" className="relative z-10">
-        <WhyChoose />
-      </div>
-
-      <div id="section-faq" className="relative z-10">
-        <Faq />
-      </div>
-
-      <div id="section-cta" className="relative z-10">
-        <FinalCTA />
-      </div>
+      <Timeline />
+      <IndustryExplorer />
+      <FinalCTA />
     </div>
   );
 }
