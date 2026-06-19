@@ -21,7 +21,7 @@ export default function Header() {
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     isActive
       ? "text-ink-black font-semibold px-2"
-      : "text-ink-black/70 font-medium hover:text-signal-orange transition-colors px-2";
+      : "text-ink-black/70 font-medium hover:text-optiq-gold transition-colors px-2";
 
   return (
     <>
@@ -171,7 +171,7 @@ export default function Header() {
               </div>
               
               <div className="w-full h-[1px] bg-black/10 my-4"></div>
-              <NavLink to="/contact" className="text-xl text-ink-black hover:text-signal-orange" onClick={() => setMobileOpen(false)}>
+              <NavLink to="/contact" className="text-xl text-ink-black hover:text-optiq-gold" onClick={() => setMobileOpen(false)}>
                 Support & Contact
               </NavLink>
             </nav>

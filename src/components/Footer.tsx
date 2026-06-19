@@ -27,9 +27,9 @@ export default function Footer() {
             Services
           </h4>
           <ul className="space-y-4 text-[14px] font-[450]">
-            <li><NavLink to="/management" className="hover:text-light-orange transition-colors">Digital Management<span className="text-xs ml-1">↗</span></NavLink></li>
-            <li><NavLink to="/services" className="hover:text-light-orange transition-colors">Security Solutions<span className="text-xs ml-1">↗</span></NavLink></li>
-            <li><NavLink to="/work" className="hover:text-light-orange transition-colors">Case Studies<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><NavLink to="/management" className="hover:text-optiq-gold transition-colors">Digital Management<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><NavLink to="/services" className="hover:text-optiq-gold transition-colors">Security Solutions<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><NavLink to="/work" className="hover:text-optiq-gold transition-colors">Case Studies<span className="text-xs ml-1">↗</span></NavLink></li>
           </ul>
         </div>
 
@@ -39,9 +39,9 @@ export default function Footer() {
             Company
           </h4>
           <ul className="space-y-4 text-[14px] font-[450]">
-            <li><NavLink to="/about" className="hover:text-light-orange transition-colors">About Optiq<span className="text-xs ml-1">↗</span></NavLink></li>
-            <li><NavLink to="/about" className="hover:text-light-orange transition-colors">Careers<span className="text-xs ml-1">↗</span></NavLink></li>
-            <li><NavLink to="/contact" className="hover:text-light-orange transition-colors">Contact Us<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><NavLink to="/about" className="hover:text-optiq-gold transition-colors">About Optiq<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><NavLink to="/about" className="hover:text-optiq-gold transition-colors">Careers<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><NavLink to="/contact" className="hover:text-optiq-gold transition-colors">Contact Us<span className="text-xs ml-1">↗</span></NavLink></li>
           </ul>
         </div>
 
@@ -51,10 +51,10 @@ export default function Footer() {
             Resources
           </h4>
           <ul className="space-y-4 text-[14px] font-[450]">
-            <li><NavLink to="/blog" className="hover:text-light-orange transition-colors">Blog Insights<span className="text-xs ml-1">↗</span></NavLink></li>
-            <li><a href="/#section-faq" className="hover:text-light-orange transition-colors">FAQ / Inquiries<span className="text-xs ml-1">↗</span></a></li>
-            <li><NavLink to="/process" className="hover:text-light-orange transition-colors">Standard Protocols<span className="text-xs ml-1">↗</span></NavLink></li>
-            <li><NavLink to="/about" className="hover:text-light-orange transition-colors">Partner Network<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><NavLink to="/blog" className="hover:text-optiq-gold transition-colors">Blog Insights<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><a href="/#section-faq" className="hover:text-optiq-gold transition-colors">FAQ / Inquiries<span className="text-xs ml-1">↗</span></a></li>
+            <li><NavLink to="/process" className="hover:text-optiq-gold transition-colors">Standard Protocols<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><NavLink to="/about" className="hover:text-optiq-gold transition-colors">Partner Network<span className="text-xs ml-1">↗</span></NavLink></li>
           </ul>
         </div>
 

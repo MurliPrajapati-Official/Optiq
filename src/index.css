@@ -52,6 +52,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  ::selection {
+    background-color: var(--color-ink-black);
+    color: var(--color-white);
+  }
+
   /* Base Headings & Typography */
   h1, h2, h3, h4, h5, h6 {
     color: var(--color-ink-black);

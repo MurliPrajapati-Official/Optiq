@@ -1,5 +1,4 @@
 import { motion } from 'motion/react';
-import { useState } from 'react';
 import AnimatedContent from "../components/AnimatedContent";
 import { Linkedin, Mail } from 'lucide-react';
 
@@ -23,8 +22,6 @@ const values = [
 ];
 
 export default function About() {
-  const [imgError, setImgError] = useState(false);
-
   return (
     <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen">
       <div className="mb-24 sm:mb-32">
@@ -113,11 +110,13 @@ export default function About() {
         </div>
       </div>
 
-      {/* Founder Profile Section */}
-      <div className="mt-24 pt-16 border-t border-black/10">
+      {/* Leadership Section */}
+      <div className="mt-24 pt-16 border-t border-black/10 space-y-12">
         <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink-black mb-12 uppercase text-center md:text-left">
           Leadership
         </h2>
+        
+        {/* Daksh Choudhary Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -126,21 +125,62 @@ export default function About() {
         >
           {/* Photo Column */}
           <div className="md:col-span-4 flex justify-center">
-            {!imgError ? (
-              <img
-                src="/src/assets/founder/murli.jpg"
-                alt="Murli Prajapati"
-                onError={() => setImgError(true)}
-                className="w-48 h-48 sm:w-56 sm:h-56 rounded-[24px] object-cover shadow-level-1 border border-black/5"
-              />
-            ) : (
-              <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-[24px] bg-gradient-to-br from-[#DFB269] to-[#B0833E] text-white flex flex-col items-center justify-center font-mono text-center p-6 shadow-level-1 border border-black/5 relative overflow-hidden">
-                <div className="absolute inset-0 bg-black/10"></div>
-                <span className="text-3xl font-bold tracking-widest relative z-10">MP</span>
-                <span className="text-[10px] uppercase font-semibold tracking-wider opacity-85 mt-2 relative z-10">Murli Prajapati</span>
-                <span className="text-[8px] uppercase tracking-widest opacity-60 mt-1 relative z-10">Founder & Principal</span>
-              </div>
-            )}
+            <img
+              src="/src/assets/team/daksh.png"
+              alt="Daksh Choudhary"
+              className="w-48 h-48 sm:w-56 sm:h-56 rounded-[24px] object-cover shadow-level-1 border border-black/5"
+            />
+          </div>
+
+          {/* Bio Column */}
+          <div className="md:col-span-8 space-y-6">
+            <div>
+              <h3 className="text-2xl font-bold uppercase text-ink-black mb-1">Daksh Choudhary</h3>
+              <span className="text-xs font-mono uppercase tracking-wider font-bold text-optiq-gold-dark">
+                Founder & Business Director
+              </span>
+            </div>
+            
+            <p className="text-xs sm:text-sm text-slate-gray leading-relaxed">
+              Daksh leads the strategic direction and client operations at Optiq Solutions. With a strong background in business development, market expansion, and digital strategy, he works closely with enterprise partners and high-growth startups to align technology solutions with business objectives. Daksh is dedicated to ensuring that every digital asset we deploy translates into measurable revenue, customer trust, and long-term brand value.
+            </p>
+
+            <div className="flex flex-wrap gap-4 pt-2">
+              <a
+                href="https://linkedin.com/in/daksh-choudhary"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white bg-ink-black hover:bg-optiq-gold hover:text-ink-black rounded-full px-5 py-3 transition-all cursor-pointer hover:scale-[0.98]"
+              >
+                <Linkedin className="w-4 h-4" />
+                Connect on LinkedIn
+              </a>
+              <a
+                href="mailto:hello.optiq@gmail.com"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-gray border border-black/10 hover:border-black/30 rounded-full px-5 py-3 hover:bg-black/5 transition-all cursor-pointer"
+              >
+                <Mail className="w-4 h-4" />
+                Send Email
+              </a>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Murli Prajapati Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.1 }}
+          className="bg-white border border-black/5 rounded-[32px] p-8 sm:p-10 shadow-level-1 grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
+        >
+          {/* Photo Column */}
+          <div className="md:col-span-4 flex justify-center">
+            <img
+              src="/src/assets/team/murli.png"
+              alt="Murli Prajapati"
+              className="w-48 h-48 sm:w-56 sm:h-56 rounded-[24px] object-cover shadow-level-1 border border-black/5"
+            />
           </div>
 
           {/* Bio Column */}
@@ -148,12 +188,12 @@ export default function About() {
             <div>
               <h3 className="text-2xl font-bold uppercase text-ink-black mb-1">Murli Prajapati</h3>
               <span className="text-xs font-mono uppercase tracking-wider font-bold text-optiq-gold-dark">
-                Founder & Principal Architect
+                Co-Founder & Lead Developer
               </span>
             </div>
             
             <p className="text-xs sm:text-sm text-slate-gray leading-relaxed">
-              Murli founded Optiq Solutions with a commitment to redefining client-agency relationships. Believing that digital assets demand active stewardship rather than transactional delivery, he drives the firm's strict code quality standards, serverless performance, and direct developer communication channels. A full-stack engineer and operations specialist, Murli works personally on technical integrations and operational audits for all active portals.
+              Murli co-founded Optiq Solutions with a commitment to redefining client-agency relationships. Believing that digital assets demand active stewardship rather than transactional delivery, he drives the firm's strict code quality standards, serverless performance, and direct developer communication channels. A full-stack engineer and operations specialist, Murli works personally on technical integrations and operational audits for all active portals.
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
