@@ -126,7 +126,7 @@ export default function About() {
           {/* Photo Column */}
           <div className="md:col-span-4 flex justify-center">
             <img
-              src="/src/assets/team/daksh.png"
+              src={new URL('../assets/team/daksh.png', import.meta.url).href}
               alt="Daksh Choudhary"
               className="w-48 h-48 sm:w-56 sm:h-56 rounded-[24px] object-cover shadow-level-1 border border-black/5"
             />
@@ -177,7 +177,7 @@ export default function About() {
           {/* Photo Column */}
           <div className="md:col-span-4 flex justify-center">
             <img
-              src="/src/assets/team/murli.png"
+              src={new URL('../assets/team/murli.png', import.meta.url).href}
               alt="Murli Prajapati"
               className="w-48 h-48 sm:w-56 sm:h-56 rounded-[24px] object-cover shadow-level-1 border border-black/5"
             />
