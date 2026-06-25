@@ -36,7 +36,7 @@ const protocols = [
 
 export default function Management() {
   return (
-    <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-24 py-24 min-h-screen">
+    <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-24 py-24 min-h-screen overflow-x-hidden">
       <div className="mb-20 flex flex-col items-center text-center">
         <motion.div
           initial={{ opacity: 0, y: 10 }}

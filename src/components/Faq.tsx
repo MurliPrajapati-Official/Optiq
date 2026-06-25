@@ -28,8 +28,8 @@ export default function Faq() {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   return (
-    <section className="py-24 sm:py-32 w-full bg-lifted-cream relative mt-12 mb-12">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-24 grid grid-cols-1 lg:grid-cols-12 gap-16 md:gap-24">
+    <section className="py-12 md:py-24 lg:py-32 w-screen relative left-1/2 -translate-x-1/2 bg-lifted-cream my-6 md:my-12">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
         {/* Left Column: Heading */}
         <div className="lg:col-span-4">
           <div className="flex items-center eyebrow text-slate-gray mb-6">

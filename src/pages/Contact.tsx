@@ -29,10 +29,10 @@ export default function Contact() {
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-24 py-24 min-h-screen">
+    <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 md:px-24 py-24 min-h-screen overflow-x-hidden">
       
       {/* Header Section */}
-      <div className="mb-20 flex flex-col items-center text-center">
+      <div className="mb-20 flex flex-col items-start text-left pl-6">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -145,7 +145,7 @@ export default function Contact() {
              <span className="text-sm font-bold text-slate-gray block">@optiqsolutions</span>
            </div>
            
-           <div className="bg-lifted-cream radius-stadium p-8 shadow-level-1 mt-12 relative overflow-hidden">
+           <div className="bg-lifted-cream radius-stadium p-5 sm:p-8 shadow-level-1 mt-12 relative overflow-hidden">
              <div className="absolute top-0 right-0 w-32 h-32 bg-canvas-cream radius-circle -mr-10 -mt-10 opacity-50"></div>
              <h4 className="text-[14px] uppercase tracking-[0.04em] font-bold text-slate-gray mb-4 relative z-10">SLA Notice</h4>
              <p className="text-[16px] text-ink-black font-[450] leading-[1.5] relative z-10 mb-4">

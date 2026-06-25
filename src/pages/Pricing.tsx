@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
 import { Check, Info, ShieldCheck, Zap, Award } from 'lucide-react';
 import { useCurrency } from '../context/CurrencyContext';
@@ -8,18 +8,15 @@ const pricingTiers = [
   {
     name: 'Starter',
     icon: <ShieldCheck className="w-6 h-6 text-slate-gray" />,
-    description: 'Essential digital stewardship for simple sites and single-page apps.',
-    prices: {
-      monthly: { INR: 15000, USD: 199, GBP: 159 },
-      annual: { INR: 12000, USD: 159, GBP: 127 }
-    },
+    description: 'Essential digital setup for simple business sites and landing pages.',
+    price: { INR: 20000, USD: 250, GBP: 200 },
     features: [
-      '1 Active Website Portal',
-      '2-Hour Response Time SLA',
-      'Core Security Audits & Updates',
-      'SSL Certificate Management',
-      'Monthly Health & Uptime Reports',
-      'Standard Content Updates (Text/Image)'
+      '1 Professional Web Portal',
+      'Fully Responsive Layout Grid',
+      'Core SEO Schema Tag Setup',
+      'SSL Certificate Installation',
+      'Interactive Contact/Lead Forms',
+      '7-Day Onboarding Turnaround'
     ],
     popular: false,
     color: 'border-black/5 bg-white'
@@ -27,19 +24,15 @@ const pricingTiers = [
   {
     name: 'Growth',
     icon: <Zap className="w-6 h-6 text-optiq-gold-dark" />,
-    description: 'Perfect for scaling operations, dynamic databases, and active teams.',
-    prices: {
-      monthly: { INR: 35000, USD: 450, GBP: 360 },
-      annual: { INR: 28000, USD: 360, GBP: 288 }
-    },
+    description: 'Perfect for scaling operations, dynamic databases, and custom content controls.',
+    price: { INR: 45000, USD: 599, GBP: 480 },
     features: [
-      'Up to 3 Active Portals',
-      '1-Hour Priority Response SLA',
-      'Advanced Security & Vulnerability Scan',
-      'Database Optimization & Caching',
-      'Headless CMS Content Control',
-      'Bi-Weekly SEO Audits & Analytics',
-      'Dedicated Slack / WhatsApp Channel'
+      'Advanced Multi-Page Web Portal',
+      'Headless CMS Content Management',
+      'Database Initialization & Caching',
+      'Custom API Integration Pathways',
+      'Basic Analytics Tag Setup',
+      'Priority Delivery (Within 14 Days)'
     ],
     popular: true,
     color: 'border-optiq-gold bg-ink-black text-white'
@@ -47,19 +40,15 @@ const pricingTiers = [
   {
     name: 'Enterprise',
     icon: <Award className="w-6 h-6 text-optiq-gold" />,
-    description: 'Custom setups, serverless integration, and high availability systems.',
-    prices: {
-      monthly: { INR: 80000, USD: 999, GBP: 799 },
-      annual: { INR: 64000, USD: 799, GBP: 639 }
-    },
+    description: 'Bespoke custom software, complex serverless databases, and custom AI systems.',
+    price: { INR: 95000, USD: 1200, GBP: 960 },
     features: [
-      'Unlimited Managed Portals',
-      '15-Min Emergency Hot-Line SLA',
-      'Custom API & Middleware Integrations',
-      '24/7 Serverless Performance Guard',
-      'Daily Off-Site Cloud Backups',
-      'Full Technical Lead Oversight',
-      'Monthly Security Penetration Test'
+      'Bespoke Software & App Portals',
+      'Custom Middleware Integrations',
+      'Intelligent AI Agent Configurations',
+      'Serverless Performance Setup',
+      'Dedicated Slack/WhatsApp Dev Channel',
+      'Complete Source Handover & Documentation'
     ],
     popular: false,
     color: 'border-black/5 bg-white'
@@ -67,12 +56,11 @@ const pricingTiers = [
 ];
 
 export default function Pricing() {
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('monthly');
   const { currency, symbol } = useCurrency();
   const navigate = useNavigate();
 
-  const getPrice = (prices: typeof pricingTiers[0]['prices']) => {
-    const amount = prices[billingCycle][currency];
+  const getPrice = (price: typeof pricingTiers[0]['price']) => {
+    const amount = price[currency];
     if (currency === 'INR') {
       return `₹${amount.toLocaleString('en-IN')}`;
     }
@@ -80,32 +68,13 @@ export default function Pricing() {
   };
 
   return (
-    <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen text-slate-gray">
+    <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen text-slate-gray overflow-x-hidden">
       
       {/* Title & Introduction */}
       <div className="mb-16 flex flex-col md:flex-row md:justify-between md:items-end border-b border-black/10 pb-10">
         <div>
           <h1 className="text-4xl sm:text-5xl md:text-[56px] font-medium tracking-tight text-ink-black mb-6 uppercase">Pricing Tiers</h1>
-          <p className="text-xs md:text-sm tracking-[0.2em] uppercase font-bold text-slate-gray">• Transparent Operational Stewardship</p>
-        </div>
-        
-        {/* Billing Cycle Switcher */}
-        <div className="mt-8 md:mt-0 flex items-center bg-white/60 p-1.5 border border-black/5 rounded-full self-start">
-          <button
-            onClick={() => setBillingCycle('monthly')}
-            className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${billingCycle === 'monthly' ? 'bg-ink-black text-white shadow-sm' : 'text-slate-gray hover:text-ink-black'}`}
-          >
-            Monthly
-          </button>
-          <button
-            onClick={() => setBillingCycle('annual')}
-            className={`px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer ${billingCycle === 'annual' ? 'bg-ink-black text-white shadow-sm' : 'text-slate-gray hover:text-ink-black'}`}
-          >
-            Annual
-            <span className="text-[9px] bg-optiq-gold/20 text-optiq-gold-dark font-bold px-1.5 py-0.5 rounded-full shrink-0">
-              -20%
-            </span>
-          </button>
+          <p className="text-xs md:text-sm tracking-[0.2em] uppercase font-bold text-slate-gray">• Transparent Project Packages</p>
         </div>
       </div>
 
@@ -119,7 +88,7 @@ export default function Pricing() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`border rounded-[32px] p-8 sm:p-10 shadow-level-1 hover:shadow-level-2 transition-all duration-300 flex flex-col justify-between relative ${tier.color}`}
+              className={`border rounded-[32px] p-5 sm:p-10 shadow-level-1 hover:shadow-level-2 transition-all duration-300 flex flex-col justify-between relative ${tier.color}`}
             >
               {tier.popular && (
                 <span className="absolute top-0 right-8 transform -translate-y-1/2 bg-optiq-gold text-ink-black text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full shadow-sm">
@@ -138,15 +107,10 @@ export default function Pricing() {
                 <div className="mb-6">
                   <div className="flex items-baseline">
                     <span className={`text-4xl sm:text-5xl font-bold font-mono tracking-tight ${isDark ? 'text-white' : 'text-ink-black'}`}>
-                      {getPrice(tier.prices)}
+                      {getPrice(tier.price)}
                     </span>
-                    <span className="text-xs font-medium ml-2 uppercase tracking-wider opacity-60">/ month</span>
+                    <span className="text-xs font-medium ml-2 uppercase tracking-wider opacity-60">one-time fee</span>
                   </div>
-                  {billingCycle === 'annual' && (
-                    <span className="text-[11px] text-optiq-gold font-semibold block mt-1">
-                      Billed annually (save {symbol}{((tier.prices.monthly[currency] - tier.prices.annual[currency]) * 12).toLocaleString()}/yr)
-                    </span>
-                  )}
                 </div>
 
                 <p className={`text-xs sm:text-sm leading-relaxed mb-8 border-b pb-6 ${isDark ? 'border-white/10 text-white/70' : 'border-black/5 text-slate-gray'}`}>
@@ -177,7 +141,7 @@ export default function Pricing() {
                       : 'bg-ink-black text-white hover:bg-optiq-gold hover:text-ink-black'
                   }`}
                 >
-                  Deploy {tier.name} Tier
+                  Initiate {tier.name} Project
                 </button>
               </div>
             </motion.div>
@@ -191,12 +155,12 @@ export default function Pricing() {
           <Info className="w-6 h-6" />
         </div>
         <div>
-          <h4 className="text-[16px] font-bold text-ink-black uppercase mb-2">Stewardship Agreement Note</h4>
+          <h4 className="text-[16px] font-bold text-ink-black uppercase mb-2">Stewardship & Project Agreement</h4>
           <p className="leading-relaxed mb-3">
-            All prices are tax-inclusive. Our <strong>7-day onboarding guarantee</strong> ensures that we set up your analytics, verify form submissions, audits, and security systems within the first week of active subscription, or you receive a full refund.
+            All prices are tax-inclusive. Our <strong>7-day onboarding turnaround</strong> ensures that we set up your initial project framework, verify form submissions, and complete security audits in a timely manner.
           </p>
           <p className="leading-relaxed">
-            Need custom service level agreements (SLAs), dedicated servers, or high-volume API middleware connections? We build bespoke operational contracts for specific client scenarios. <span onClick={() => navigate('/contact')} className="text-optiq-gold-dark font-bold hover:underline cursor-pointer">Initiate custom contract request →</span>
+            Need custom middleware connections, dedicated servers, or high-volume API configurations? We build bespoke operational contracts for specific client scenarios. <span onClick={() => navigate('/contact')} className="text-optiq-gold-dark font-bold hover:underline cursor-pointer">Initiate custom contract request →</span>
           </p>
         </div>
       </div>

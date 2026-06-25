@@ -31,9 +31,9 @@ export default function App() {
     <CurrencyProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <main className="w-full min-h-screen bg-canvas-cream text-ink-black flex flex-col font-sans selection:bg-signal-orange selection:text-white relative">
+        <main className="w-full min-h-screen bg-canvas-cream text-ink-black flex flex-col font-sans selection:bg-signal-orange selection:text-white relative overflow-x-hidden">
           <Header />
-          <div className="flex-1 w-full pt-28">
+          <div className="flex-1 w-full pt-28 overflow-x-hidden">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/management" element={<Management />} />

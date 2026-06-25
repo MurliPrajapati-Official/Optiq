@@ -40,14 +40,14 @@ export default function BookCallWidget() {
 
   return (
     <section id="calendly-booking" className="py-20 max-w-5xl mx-auto mt-16 mb-20">
-      <div className="text-center mb-12">
-        <div className="flex justify-center items-center eyebrow text-slate-gray mb-4">
+      <div className="text-left mb-12 pl-6">
+        <div className="flex justify-start items-center eyebrow text-slate-gray mb-4">
           <span className="eyebrow-dot">•</span> SCHEDULE A SESSION
         </div>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium uppercase tracking-tight text-ink-black">
           Book a Free Strategy Call
         </h2>
-        <p className="mt-4 text-slate-gray max-w-xl mx-auto text-sm sm:text-base">
+        <p className="mt-4 text-slate-gray max-w-xl text-sm sm:text-base">
           Select a convenient slot for a 30-minute consultation with our lead software architect.
         </p>
       </div>
@@ -87,7 +87,7 @@ export default function BookCallWidget() {
         </div>
 
         {/* Right Interaction Panel */}
-        <div className="md:col-span-7 p-8 sm:p-10 flex flex-col justify-center bg-lifted-cream">
+        <div className="md:col-span-7 p-4 sm:p-10 flex flex-col justify-center bg-lifted-cream">
           <AnimatePresence mode="wait">
             {step === 1 && (
               <motion.div
@@ -101,7 +101,7 @@ export default function BookCallWidget() {
                   <label className="text-xs font-bold uppercase tracking-wider text-slate-gray block mb-4">
                     1. Select a Date
                   </label>
-                  <div className="grid grid-cols-5 gap-2.5">
+                  <div className="grid grid-cols-5 gap-1.5 sm:gap-2.5">
                     {days.map((day) => {
                       const isSelected = selectedDay.id === day.id;
                       return (
@@ -256,20 +256,20 @@ export default function BookCallWidget() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="text-center py-8 space-y-6"
+                className="text-left py-8 space-y-6 flex flex-col items-start"
               >
-                <div className="w-16 h-16 bg-optiq-gold-light/30 border border-optiq-gold/40 rounded-full flex items-center justify-center mx-auto text-optiq-gold-dark">
+                <div className="w-16 h-16 bg-optiq-gold-light/30 border border-optiq-gold/40 rounded-full flex items-center justify-center text-optiq-gold-dark">
                   <CheckCircle className="w-8 h-8" />
                 </div>
                 
                 <div className="space-y-2">
                   <h4 className="text-2xl font-bold uppercase text-ink-black">Call Scheduled!</h4>
-                  <p className="text-slate-gray text-sm max-w-md mx-auto">
+                  <p className="text-slate-gray text-sm max-w-md">
                     A confirmation email and Google Meet calendar invitation have been dispatched to <span className="font-semibold text-ink-black">{formData.email}</span>.
                   </p>
                 </div>
 
-                <div className="bg-canvas-cream/50 rounded-2xl p-5 text-left max-w-sm mx-auto text-xs space-y-2.5 border border-black/5">
+                <div className="bg-canvas-cream/50 rounded-2xl p-5 text-left max-w-sm text-xs space-y-2.5 border border-black/5 w-full">
                   <div className="flex justify-between">
                     <span className="text-slate-gray">Meeting Title:</span>
                     <span className="font-semibold text-ink-black text-right">Optiq Solutions Strategy Call</span>

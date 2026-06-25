@@ -22,7 +22,7 @@ export default function BlogPost() {
   }
 
   return (
-    <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen text-slate-gray">
+    <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen text-slate-gray overflow-x-hidden">
       
       {/* Back button */}
       <div className="mb-12">

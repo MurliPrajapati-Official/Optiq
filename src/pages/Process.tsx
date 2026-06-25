@@ -57,7 +57,7 @@ const timelineDays = [
 
 export default function Process() {
   return (
-    <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen">
+    <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen overflow-x-hidden">
       <div className="mb-20">
         <h1 className="text-4xl sm:text-5xl md:text-[56px] font-medium tracking-tight text-ink-black mb-6 uppercase">Our Process</h1>
         <p className="text-xs md:text-sm tracking-[0.2em] uppercase font-bold text-slate-gray">• Standard Operational Procedure</p>

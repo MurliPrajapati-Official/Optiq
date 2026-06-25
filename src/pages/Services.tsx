@@ -124,7 +124,7 @@ export default function Services() {
   const monthlyLift = optiqRevenue - baseRevenue;
 
   return (
-    <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen">
+    <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen overflow-x-hidden">
       {/* Header */}
       <div className="mb-16 max-w-4xl">
         <h1 className="text-4xl sm:text-5xl md:text-[56px] font-medium tracking-tight text-ink-black mb-6 uppercase">Our Capabilities</h1>
@@ -186,7 +186,7 @@ export default function Services() {
         </div>
 
         {/* Dynamic Sandbox Display Board */}
-        <div className="lg:col-span-8 bg-white border border-black/5 rounded-[32px] p-6 sm:p-10 shadow-level-2 min-h-[500px] flex flex-col justify-between overflow-hidden relative">
+        <div className="lg:col-span-8 bg-white border border-black/5 rounded-[32px] p-4 sm:p-8 md:p-10 shadow-level-2 min-h-[500px] flex flex-col justify-between overflow-hidden relative">
           
           <AnimatePresence mode="wait">
             <motion.div
@@ -212,7 +212,7 @@ export default function Services() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
                     
                     {/* Performance speed check widget */}
-                    <div className="bg-canvas-cream/40 border border-black/5 rounded-2xl p-5 flex flex-col justify-between">
+                    <div className="bg-canvas-cream/40 border border-black/5 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
                       <div className="flex justify-between items-center mb-4">
                         <span className="text-[10px] uppercase font-bold text-ink-black">Speed Metric Audit</span>
                         <span className="text-[10px] font-mono text-slate-gray">{auditStep}</span>
@@ -242,7 +242,7 @@ export default function Services() {
                     </div>
 
                     {/* Google rank simulation widget */}
-                    <div className="bg-canvas-cream/40 border border-black/5 rounded-2xl p-5 flex flex-col justify-between">
+                    <div className="bg-canvas-cream/40 border border-black/5 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
                       <div>
                         <div className="flex justify-between items-center mb-3">
                           <span className="text-[10px] uppercase font-bold text-ink-black">Live Google Maps / SERP Check</span>
@@ -277,7 +277,7 @@ export default function Services() {
                   </div>
 
                   {/* Responsive viewport layout reflower mockup */}
-                  <div className="bg-canvas-cream/40 border border-black/5 rounded-2xl p-5">
+                  <div className="bg-canvas-cream/40 border border-black/5 rounded-2xl p-4 sm:p-5">
                     <div className="flex justify-between items-center mb-4 text-[10px]">
                       <span className="uppercase font-bold text-ink-black">Fluid Breakpoint Simulator</span>
                       <span className="font-mono text-slate-gray">Viewport: {reflowWidth}% width</span>
@@ -337,7 +337,7 @@ export default function Services() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch flex-1">
                     
                     {/* Live API Console */}
-                    <div className="bg-ink-black text-[#81A18B] font-mono text-xs rounded-2xl p-5 shadow-inner border border-white/5 flex flex-col justify-between min-h-[260px]">
+                    <div className="bg-ink-black text-[#81A18B] font-mono text-xs rounded-2xl p-4 sm:p-5 shadow-inner border border-white/5 flex flex-col justify-between min-h-[260px]">
                       <div>
                         <div className="flex justify-between items-center text-[9px] text-white/40 pb-2.5 border-b border-white/5 mb-3">
                           <span>Developer Server Endpoint</span>
@@ -372,7 +372,7 @@ export default function Services() {
                     </div>
 
                     {/* Database Query Performance Benchmark */}
-                    <div className="bg-canvas-cream/40 border border-black/5 rounded-2xl p-5 flex flex-col justify-between">
+                    <div className="bg-canvas-cream/40 border border-black/5 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
                       <div>
                         <span className="text-[10px] uppercase font-bold text-ink-black block mb-4">Index Response Latency (p95)</span>
                         
@@ -422,7 +422,7 @@ export default function Services() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch flex-1">
                     
                     {/* Live conversational interface */}
-                    <div className="bg-canvas-cream/40 border border-black/5 rounded-2xl p-5 flex flex-col justify-between h-[300px]">
+                    <div className="bg-canvas-cream/40 border border-black/5 rounded-2xl p-4 sm:p-5 flex flex-col justify-between h-[340px]">
                       <div className="overflow-y-auto space-y-2.5 flex-1 pr-1 scrollbar-none text-[11px]">
                         {chatMessages.map((msg, idx) => (
                           <div 
@@ -474,7 +474,7 @@ export default function Services() {
                     </div>
 
                     {/* Automated validation logs */}
-                    <div className="bg-ink-black text-[#D1CDC7] font-mono text-[10px] rounded-2xl p-5 border border-white/5 flex flex-col justify-between">
+                    <div className="bg-ink-black text-[#D1CDC7] font-mono text-[10px] rounded-2xl p-4 sm:p-5 border border-white/5 flex flex-col justify-between min-h-[220px]">
                       <div>
                         <div className="flex justify-between items-center text-[9px] text-white/40 pb-2 border-b border-white/5 mb-3">
                           <span>Continuous Cron Validator</span>
@@ -522,7 +522,7 @@ export default function Services() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch flex-1">
                     
                     {/* Range inputs for calculator */}
-                    <div className="bg-canvas-cream/40 border border-black/5 rounded-2xl p-5 flex flex-col justify-between gap-5">
+                    <div className="bg-canvas-cream/40 border border-black/5 rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-5">
                       {/* Traffic slider */}
                       <div>
                         <div className="flex justify-between text-xs font-bold text-ink-black mb-1">
@@ -565,7 +565,7 @@ export default function Services() {
                     </div>
 
                     {/* Revenue Outcome metrics */}
-                    <div className="bg-ink-black text-white rounded-2xl p-5 flex flex-col justify-between">
+                    <div className="bg-ink-black text-white rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[260px]">
                       <div className="space-y-4">
                         <span className="text-[10px] uppercase font-bold tracking-wider text-optiq-gold block">Estimated Outcomes</span>
                         

@@ -18,20 +18,15 @@ export default function Header() {
   const [showDropdown, setShowDropdown] = useState(false);
   const { currency, setCurrency } = useCurrency();
 
-  const linkClass = ({ isActive }: { isActive: boolean }) =>
-    isActive
-      ? "text-ink-black font-semibold px-2"
-      : "text-ink-black/70 font-medium hover:text-optiq-gold transition-colors px-2";
-
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 px-4 flex justify-center w-full pointer-events-none mt-6">
-        <div className="bg-white/95 backdrop-blur-sm radius-pill shadow-level-1 px-8 py-3 flex flex-row justify-between items-center w-full max-w-7xl pointer-events-auto border border-black/5">
-          {/* Logo */}
+      <header className="fixed top-0 inset-x-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-black/10 transition-all duration-300 pointer-events-auto">
+        <div className="px-6 py-3.5 flex flex-row justify-between items-center w-full max-w-7xl mx-auto">
+          {/* Logo with Tanker font */}
           <div className="flex-shrink-0">
-            <NavLink to="/" className="text-xl md:text-2xl font-bold tracking-tight text-ink-black flex items-center">
+            <NavLink to="/" className="text-lg md:text-xl font-display font-bold uppercase tracking-wider text-ink-black flex items-center select-none">
               {/* Gold 8-pointed geometric star logo */}
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 mr-2 flex-shrink-0">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 mr-2.5 flex-shrink-0">
                 <g fill="url(#logoGoldGradient)">
                   <rect x="5.5" y="5.5" width="13" height="13" transform="rotate(0 12 12)" />
                   <rect x="5.5" y="5.5" width="13" height="13" transform="rotate(45 12 12)" />
@@ -43,27 +38,45 @@ export default function Header() {
                   </linearGradient>
                 </defs>
               </svg>
-              <span className="sr-only md:not-sr-only">OPTIQ SOLUTIONS</span>
+              <span>OPTIQ</span>
             </NavLink>
           </div>
 
-          {/* Desktop nav */}
-          <nav className="hidden lg:flex flex-1 justify-center gap-x-8 xl:gap-x-10 text-[16px] tracking-tight">
+          {/* Desktop nav with Framer Motion sliding pill */}
+          <nav className="hidden lg:flex flex-1 justify-center gap-x-1 text-xs tracking-wider relative">
             {navLinks.map((link) => (
-              <NavLink key={link.to} to={link.to} className={linkClass} end={link.end}>
-                {link.label}
+              <NavLink 
+                key={link.to} 
+                to={link.to} 
+                end={link.end}
+                className="relative py-2 px-4 rounded-none transition-colors group select-none"
+              >
+                {({ isActive }) => (
+                  <>
+                    {isActive && (
+                      <motion.span
+                        layoutId="activeNavBackground"
+                        className="absolute inset-0 bg-ink-black rounded-none"
+                        transition={{ type: "spring", stiffness: 350, damping: 26 }}
+                      />
+                    )}
+                    <span className={`relative z-10 font-display uppercase tracking-widest font-semibold text-[11px] transition-colors duration-200 ${isActive ? 'text-white' : 'text-ink-black/60 group-hover:text-ink-black'}`}>
+                      {link.label}
+                    </span>
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
 
-          {/* Search/Menu Icons & Currency Dropdown */}
+          {/* Right Section: Currency & Actions */}
           <div className="flex items-center gap-3 md:gap-4">
             
             {/* Custom Currency Selector Dropdown */}
             <div className="relative">
               <button 
                 onClick={() => setShowDropdown(!showDropdown)}
-                className="flex items-center gap-1.5 px-3 py-1.5 border border-black/10 hover:border-black/30 rounded-full text-xs font-semibold text-ink-black hover:bg-black/5 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-2 border border-black/10 hover:border-black/30 rounded-none text-xs font-medium text-ink-black hover:bg-black/5 transition-colors cursor-pointer"
               >
                 <span>{currency === 'INR' ? '₹ INR' : currency === 'USD' ? '$ USD' : '£ GBP'}</span>
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`transform transition-transform duration-200 ${showDropdown ? 'rotate-180' : ''}`}><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -72,7 +85,7 @@ export default function Header() {
               {showDropdown && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setShowDropdown(false)}></div>
-                  <div className="absolute right-0 mt-2 w-32 bg-white border border-black/10 rounded-xl shadow-level-2 py-1.5 z-50">
+                  <div className="absolute right-0 mt-2 w-32 bg-white border border-black/10 rounded-none shadow-level-2 py-1.5 z-50">
                     {(['INR', 'USD', 'GBP'] as CurrencyCode[]).map((code) => (
                       <button
                         key={code}
@@ -80,7 +93,7 @@ export default function Header() {
                           setCurrency(code);
                           setShowDropdown(false);
                         }}
-                        className={`w-full text-left px-4 py-2 text-xs font-semibold hover:bg-black/5 transition-colors flex items-center justify-between ${currency === code ? 'text-optiq-gold font-bold' : 'text-slate-gray'}`}
+                        className={`w-full text-left px-4 py-2 text-sm font-medium hover:bg-black/5 transition-colors flex items-center justify-between ${currency === code ? 'text-optiq-gold font-bold' : 'text-slate-gray'}`}
                       >
                         <span>{code === 'INR' ? '₹ INR' : code === 'USD' ? '$ USD' : '£ GBP'}</span>
                         {currency === code && <span className="w-1.5 h-1.5 rounded-full bg-optiq-gold"></span>}
@@ -91,17 +104,17 @@ export default function Header() {
               )}
             </div>
 
-            <button className="w-10 h-10 md:w-12 md:h-12 radius-circle hover:bg-black/5 flex items-center justify-center transition-colors text-ink-black">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <button className="w-9 h-9 md:w-10 md:h-10 rounded-none border border-black/10 hover:border-black/30 flex items-center justify-center transition-colors text-ink-black">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
             </button>
             <button 
-              className="lg:hidden w-10 h-10 md:w-12 md:h-12 radius-circle hover:bg-black/5 flex items-center justify-center transition-colors text-ink-black"
+              className="lg:hidden w-9 h-9 md:w-10 md:h-10 rounded-none border border-black/10 hover:border-black/30 flex items-center justify-center transition-colors text-ink-black"
               onClick={() => setMobileOpen(true)}
             >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="3" y1="12" x2="21" y2="12"></line>
                 <line x1="3" y1="6" x2="21" y2="6"></line>
                 <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -122,7 +135,7 @@ export default function Header() {
             className="fixed inset-0 z-[60] bg-white flex flex-col pt-24 px-6 pb-6 overflow-y-auto"
           >
             <button 
-              className="absolute top-8 right-6 w-12 h-12 radius-circle hover:bg-black/5 flex items-center justify-center transition-colors text-ink-black"
+              className="absolute top-8 right-6 w-12 h-12 rounded-none border border-black/10 hover:border-black/30 flex items-center justify-center transition-colors text-ink-black"
               onClick={() => setMobileOpen(false)}
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -137,7 +150,9 @@ export default function Header() {
                   key={link.to}
                   to={link.to}
                   className={({ isActive }) =>
-                    isActive ? "text-ink-black flex justify-between items-center" : "text-slate-gray hover:text-ink-black flex justify-between items-center transition-colors"
+                    isActive 
+                      ? "text-ink-black flex justify-between items-center font-display uppercase tracking-wider" 
+                      : "text-slate-gray hover:text-ink-black flex justify-between items-center transition-colors font-display uppercase tracking-wider"
                   }
                   end={link.end}
                   onClick={() => setMobileOpen(false)}
@@ -162,7 +177,7 @@ export default function Header() {
                         setCurrency(code);
                         setMobileOpen(false);
                       }}
-                      className={`flex-1 py-3 text-sm font-semibold rounded-xl border text-center transition-colors ${currency === code ? 'border-optiq-gold bg-optiq-gold-light/20 text-optiq-gold-dark' : 'border-black/10 text-slate-gray'}`}
+                      className={`flex-1 py-3 text-sm font-medium rounded-xl border text-center transition-colors ${currency === code ? 'border-optiq-gold bg-optiq-gold-light/20 text-optiq-gold-dark' : 'border-black/10 text-slate-gray'}`}
                     >
                       {code}
                     </button>
@@ -171,7 +186,11 @@ export default function Header() {
               </div>
               
               <div className="w-full h-[1px] bg-black/10 my-4"></div>
-              <NavLink to="/contact" className="text-xl text-ink-black hover:text-optiq-gold" onClick={() => setMobileOpen(false)}>
+              <NavLink 
+                to="/contact" 
+                className="text-xl text-ink-black hover:text-optiq-gold font-display uppercase tracking-wider" 
+                onClick={() => setMobileOpen(false)}
+              >
                 Support & Contact
               </NavLink>
             </nav>

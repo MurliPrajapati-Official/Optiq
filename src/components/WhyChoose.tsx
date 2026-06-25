@@ -21,8 +21,8 @@ const reasons = [
 
 export default function WhyChoose() {
   return (
-    <section className="py-24 w-full">
-      <div className="pl-6 mb-16 md:mb-20">
+    <section className="py-12 md:py-24 w-full">
+      <div className="pl-0 md:pl-6 mb-10 md:mb-20">
         <div className="flex items-center eyebrow text-slate-gray mb-6">
           <span className="eyebrow-dot">•</span> ORGANIZATION VALUES
         </div>
@@ -39,7 +39,7 @@ export default function WhyChoose() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: i * 0.1 }}
-            className="bg-white border border-black/5 rounded-3xl p-8 sm:p-10 shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col justify-between"
+            className="bg-white border border-black/5 rounded-3xl p-5 sm:p-8 md:p-10 shadow-level-1 hover:shadow-level-2 transition-shadow duration-300 flex flex-col justify-between"
           >
             <div>
               <span className="text-xs font-mono font-semibold text-optiq-gold uppercase tracking-wider block mb-4">0{i + 1} / Value</span>

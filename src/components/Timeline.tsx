@@ -46,13 +46,13 @@ export default function Timeline() {
   return (
     <section 
       ref={containerRef} 
-      className="py-24 w-full bg-canvas-cream relative z-10 overflow-hidden"
+      className="py-12 md:py-24 w-full bg-canvas-cream relative z-10 overflow-hidden"
     >
       <div className="w-full max-w-7xl mx-auto px-6">
         <div className="flex items-center eyebrow text-slate-gray mb-6">
           <span className="eyebrow-dot">•</span> TIMELINE
         </div>
-        <h2 className="text-4xl sm:text-5xl md:text-[56px] font-medium text-ink-black mb-20 leading-[1.1] tracking-tight uppercase">
+        <h2 className="text-4xl sm:text-5xl md:text-[56px] font-medium text-ink-black mb-10 md:mb-20 leading-[1.1] tracking-tight uppercase">
           Evolution of Excellence
         </h2>
         

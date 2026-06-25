@@ -51,7 +51,7 @@ export default function Blog() {
   };
 
   return (
-    <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen text-slate-gray">
+    <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen text-slate-gray overflow-x-hidden">
       
       {/* Page Header */}
       <div className="mb-16 border-b border-black/10 pb-10">

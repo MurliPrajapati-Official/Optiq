@@ -12,8 +12,8 @@ import BookCallWidget from "../components/BookCallWidget";
 
 export default function Home() {
   return (
-    <div id="home-page-container" className="w-full mx-auto px-6 sm:px-8 md:px-24 pb-20 relative">
-      <div id="section-hero" className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16 items-stretch mt-8 mb-32 relative z-10 pl-6">
+    <div id="home-page-container" className="w-full mx-auto px-6 sm:px-8 md:px-24 pb-20 relative overflow-x-hidden">
+      <div id="section-hero" className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-16 items-stretch mt-4 md:mt-8 mb-16 md:mb-32 relative z-10">
         <AnimatedContent distance={150} direction="horizontal" reverse={true} duration={0.8} delay={0.1} className="lg:col-span-7 flex flex-col min-h-[500px]">
           <Hero />
           <DigitalMap />

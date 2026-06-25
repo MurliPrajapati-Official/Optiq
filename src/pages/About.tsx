@@ -23,7 +23,7 @@ const values = [
 
 export default function About() {
   return (
-    <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen">
+    <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen overflow-x-hidden">
       <div className="mb-24 sm:mb-32">
         <h1 className="text-4xl sm:text-5xl md:text-[56px] font-medium tracking-tight text-ink-black mb-6 uppercase">The Firm</h1>
         <p className="text-xs md:text-sm tracking-[0.2em] uppercase font-bold text-slate-gray">• Organizational Mandate / Ref 006</p>
@@ -38,12 +38,42 @@ export default function About() {
           delay={0.1}
           className="col-span-1 md:col-span-4"
         >
-          <ul className="space-y-4 text-xs md:text-sm uppercase tracking-wider font-semibold text-slate-gray border-l border-black/10 pl-6 mb-8 md:mb-0">
-            <li>EST. 2026</li>
-            <li>LOC. INDIA</li>
-            <li>OVERSIGHT. 45 ACTIVE PORTALS</li>
-            <li>STEWARDSHIP. CONTINUOUS</li>
-          </ul>
+          <div className="mb-8 md:mb-0">
+            <ul className="space-y-4 text-xs md:text-sm uppercase tracking-wider font-semibold text-slate-gray border-l border-black/10 pl-6">
+              <li>EST. 2026</li>
+              <li>LOC. INDIA</li>
+              <li>OVERSIGHT. 45 ACTIVE PORTALS</li>
+              <li>STEWARDSHIP. CONTINUOUS</li>
+            </ul>
+
+            {/* Retro-brutalist metadata ledger metrics */}
+            <div className="mt-12 bg-white border border-black/10 p-6 shadow-level-1 space-y-4">
+              <span className="text-[10px] font-mono text-optiq-gold-dark uppercase tracking-widest font-bold block">• LEDGER STATUS</span>
+              
+              <div className="space-y-3.5">
+                <div className="flex justify-between items-center text-xs pb-2 border-b border-black/5">
+                  <span className="text-slate-gray font-semibold">Active Portals</span>
+                  <span className="font-mono text-ink-black font-bold">45+</span>
+                </div>
+                <div className="flex justify-between items-center text-xs pb-2 border-b border-black/5">
+                  <span className="text-slate-gray font-semibold">Uptime SLA</span>
+                  <span className="font-mono text-green-600 font-bold">99.99%</span>
+                </div>
+                <div className="flex justify-between items-center text-xs pb-2 border-b border-black/5">
+                  <span className="text-slate-gray font-semibold">Emergency SLA</span>
+                  <span className="font-mono text-ink-black font-bold">15 min</span>
+                </div>
+                <div className="flex justify-between items-center text-xs">
+                  <span className="text-slate-gray font-semibold">Target Response</span>
+                  <span className="font-mono text-ink-black font-bold">&lt; 2 hrs</span>
+                </div>
+              </div>
+              
+              <div className="text-[9px] text-slate-gray/60 leading-relaxed font-mono pt-2 border-t border-black/5">
+                SYS_VERIFIED // CONTINUOUS STEWARDSHIP
+              </div>
+            </div>
+          </div>
         </AnimatedContent>
 
         <AnimatedContent
@@ -51,7 +81,7 @@ export default function About() {
           direction="horizontal"
           duration={0.8}
           delay={0.2}
-          className="col-span-1 md:col-span-8 space-y-10 sm:space-y-12 max-w-[700px]"
+          className="col-span-1 md:col-span-8 space-y-10 sm:space-y-12"
         >
           {/* Who We Are & Origin Story */}
           <div className="space-y-6 text-sm sm:text-base md:text-[17px] text-slate-gray leading-relaxed bg-white border border-black/5 rounded-2xl p-8 shadow-level-1">
@@ -89,7 +119,7 @@ export default function About() {
 
       {/* Core Operating Values */}
       <div className="mt-24 pt-16 border-t border-black/10">
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink-black mb-12 uppercase text-center md:text-left">
+        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink-black mb-12 uppercase text-left">
           Core Operating Values
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -112,7 +142,7 @@ export default function About() {
 
       {/* Leadership Section */}
       <div className="mt-24 pt-16 border-t border-black/10 space-y-12">
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink-black mb-12 uppercase text-center md:text-left">
+        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink-black mb-12 uppercase text-left">
           Leadership
         </h2>
         
@@ -121,10 +151,10 @@ export default function About() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-white border border-black/5 rounded-[32px] p-8 sm:p-10 shadow-level-1 grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
+          className="bg-white border border-black/5 rounded-[32px] p-5 sm:p-10 shadow-level-1 grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
         >
           {/* Photo Column */}
-          <div className="md:col-span-4 flex justify-center">
+          <div className="md:col-span-4 flex justify-start">
             <img
               src={new URL('../assets/team/daksh.png', import.meta.url).href}
               alt="Daksh Choudhary"
@@ -172,10 +202,10 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="bg-white border border-black/5 rounded-[32px] p-8 sm:p-10 shadow-level-1 grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
+          className="bg-white border border-black/5 rounded-[32px] p-5 sm:p-10 shadow-level-1 grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
         >
           {/* Photo Column */}
-          <div className="md:col-span-4 flex justify-center">
+          <div className="md:col-span-4 flex justify-start">
             <img
               src={new URL('../assets/team/murli.png', import.meta.url).href}
               alt="Murli Prajapati"
@@ -198,7 +228,7 @@ export default function About() {
 
             <div className="flex flex-wrap gap-4 pt-2">
               <a
-                href="https://linkedin.com/in/murli-prajapati"
+                href="https://www.linkedin.com/in/murli-prajapatiofficial/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white bg-ink-black hover:bg-optiq-gold hover:text-ink-black rounded-full px-5 py-3 transition-all cursor-pointer hover:scale-[0.98]"
