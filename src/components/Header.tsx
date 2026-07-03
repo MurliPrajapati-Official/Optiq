@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { NavLink } from 'react-router-dom';
 import { useState } from 'react';
 import { useCurrency, CurrencyCode } from '../context/CurrencyContext';
+import logo from '../assets/optiq1.png';
 
 const navLinks = [
   { to: "/", label: "Home", end: true },
@@ -21,23 +22,11 @@ export default function Header() {
   return (
     <>
       <header className="fixed top-0 inset-x-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-black/10 transition-all duration-300 pointer-events-auto">
-        <div className="px-6 py-3.5 flex flex-row justify-between items-center w-full max-w-7xl mx-auto">
+        <div className="px-6 md:px-12 lg:px-16 py-3.5 flex flex-row justify-between items-center w-full">
           {/* Logo with Tanker font */}
           <div className="flex-shrink-0">
             <NavLink to="/" className="text-lg md:text-xl font-display font-bold uppercase tracking-wider text-ink-black flex items-center select-none">
-              {/* Gold 8-pointed geometric star logo */}
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 mr-2.5 flex-shrink-0">
-                <g fill="url(#logoGoldGradient)">
-                  <rect x="5.5" y="5.5" width="13" height="13" transform="rotate(0 12 12)" />
-                  <rect x="5.5" y="5.5" width="13" height="13" transform="rotate(45 12 12)" />
-                </g>
-                <defs>
-                  <linearGradient id="logoGoldGradient" x1="5.5" y1="5.5" x2="18.5" y2="18.5" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#DFB269" />
-                    <stop offset="100%" stopColor="#B0833E" />
-                  </linearGradient>
-                </defs>
-              </svg>
+              <img src={logo} alt="OPTIQ Logo" className="w-12 h-12 mr-2.5 flex-shrink-0 object-contain" />
               <span>OPTIQ</span>
             </NavLink>
           </div>
@@ -45,9 +34,9 @@ export default function Header() {
           {/* Desktop nav with Framer Motion sliding pill */}
           <nav className="hidden lg:flex flex-1 justify-center gap-x-1 text-xs tracking-wider relative">
             {navLinks.map((link) => (
-              <NavLink 
-                key={link.to} 
-                to={link.to} 
+              <NavLink
+                key={link.to}
+                to={link.to}
                 end={link.end}
                 className="relative py-2 px-4 rounded-none transition-colors group select-none"
               >
@@ -71,17 +60,17 @@ export default function Header() {
 
           {/* Right Section: Currency & Actions */}
           <div className="flex items-center gap-3 md:gap-4">
-            
+
             {/* Custom Currency Selector Dropdown */}
             <div className="relative">
-              <button 
+              <button
                 onClick={() => setShowDropdown(!showDropdown)}
                 className="flex items-center gap-1.5 px-3 py-2 border border-black/10 hover:border-black/30 rounded-none text-xs font-medium text-ink-black hover:bg-black/5 transition-colors cursor-pointer"
               >
                 <span>{currency === 'INR' ? '₹ INR' : currency === 'USD' ? '$ USD' : '£ GBP'}</span>
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={`transform transition-transform duration-200 ${showDropdown ? 'rotate-180' : ''}`}><polyline points="6 9 12 15 18 9"></polyline></svg>
               </button>
-              
+
               {showDropdown && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setShowDropdown(false)}></div>
@@ -110,7 +99,7 @@ export default function Header() {
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
             </button>
-            <button 
+            <button
               className="lg:hidden w-9 h-9 md:w-10 md:h-10 rounded-none border border-black/10 hover:border-black/30 flex items-center justify-center transition-colors text-ink-black"
               onClick={() => setMobileOpen(true)}
             >
@@ -134,7 +123,7 @@ export default function Header() {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-[60] bg-white flex flex-col pt-24 px-6 pb-6 overflow-y-auto"
           >
-            <button 
+            <button
               className="absolute top-8 right-6 w-12 h-12 rounded-none border border-black/10 hover:border-black/30 flex items-center justify-center transition-colors text-ink-black"
               onClick={() => setMobileOpen(false)}
             >
@@ -150,8 +139,8 @@ export default function Header() {
                   key={link.to}
                   to={link.to}
                   className={({ isActive }) =>
-                    isActive 
-                      ? "text-ink-black flex justify-between items-center font-display uppercase tracking-wider" 
+                    isActive
+                      ? "text-ink-black flex justify-between items-center font-display uppercase tracking-wider"
                       : "text-slate-gray hover:text-ink-black flex justify-between items-center transition-colors font-display uppercase tracking-wider"
                   }
                   end={link.end}
@@ -165,7 +154,7 @@ export default function Header() {
                 </NavLink>
               ))}
               <div className="w-full h-[1px] bg-black/10 my-4"></div>
-              
+
               {/* Mobile Currency Swapper */}
               <div className="flex flex-col gap-3">
                 <span className="text-xs uppercase tracking-wider font-bold text-slate-gray">Select Currency</span>
@@ -184,11 +173,11 @@ export default function Header() {
                   ))}
                 </div>
               </div>
-              
+
               <div className="w-full h-[1px] bg-black/10 my-4"></div>
-              <NavLink 
-                to="/contact" 
-                className="text-xl text-ink-black hover:text-optiq-gold font-display uppercase tracking-wider" 
+              <NavLink
+                to="/contact"
+                className="text-xl text-ink-black hover:text-optiq-gold font-display uppercase tracking-wider"
                 onClick={() => setMobileOpen(false)}
               >
                 Support & Contact

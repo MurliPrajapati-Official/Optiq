@@ -27,9 +27,9 @@ export default function Footer() {
             Services
           </h4>
           <ul className="space-y-4 text-[14px] font-[450]">
-            <li><NavLink to="/management" className="hover:text-optiq-gold transition-colors">Digital Management<span className="text-xs ml-1">↗</span></NavLink></li>
-            <li><NavLink to="/services" className="hover:text-optiq-gold transition-colors">Security Solutions<span className="text-xs ml-1">↗</span></NavLink></li>
-            <li><NavLink to="/work" className="hover:text-optiq-gold transition-colors">Case Studies<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><NavLink to="/management" className="group inline-flex items-center hover:text-optiq-gold transition-colors duration-300">Digital Management<span className="text-xs ml-1 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></NavLink></li>
+            <li><NavLink to="/services" className="group inline-flex items-center hover:text-optiq-gold transition-colors duration-300">Security Solutions<span className="text-xs ml-1 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></NavLink></li>
+            <li><NavLink to="/work" className="group inline-flex items-center hover:text-optiq-gold transition-colors duration-300">Case Studies<span className="text-xs ml-1 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></NavLink></li>
           </ul>
         </div>
 
@@ -39,9 +39,9 @@ export default function Footer() {
             Company
           </h4>
           <ul className="space-y-4 text-[14px] font-[450]">
-            <li><NavLink to="/about" className="hover:text-optiq-gold transition-colors">About Optiq<span className="text-xs ml-1">↗</span></NavLink></li>
-            <li><NavLink to="/about" className="hover:text-optiq-gold transition-colors">Careers<span className="text-xs ml-1">↗</span></NavLink></li>
-            <li><NavLink to="/contact" className="hover:text-optiq-gold transition-colors">Contact Us<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><NavLink to="/about" className="group inline-flex items-center hover:text-optiq-gold transition-colors duration-300">About Optiq<span className="text-xs ml-1 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></NavLink></li>
+            <li><NavLink to="/about" className="group inline-flex items-center hover:text-optiq-gold transition-colors duration-300">Careers<span className="text-xs ml-1 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></NavLink></li>
+            <li><NavLink to="/contact" className="group inline-flex items-center hover:text-optiq-gold transition-colors duration-300">Contact Us<span className="text-xs ml-1 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></NavLink></li>
           </ul>
         </div>
 
@@ -51,10 +51,10 @@ export default function Footer() {
             Resources
           </h4>
           <ul className="space-y-4 text-[14px] font-[450]">
-            <li><NavLink to="/blog" className="hover:text-optiq-gold transition-colors">Blog Insights<span className="text-xs ml-1">↗</span></NavLink></li>
-            <li><a href="/#section-faq" className="hover:text-optiq-gold transition-colors">FAQ / Inquiries<span className="text-xs ml-1">↗</span></a></li>
-            <li><NavLink to="/process" className="hover:text-optiq-gold transition-colors">Standard Protocols<span className="text-xs ml-1">↗</span></NavLink></li>
-            <li><NavLink to="/about" className="hover:text-optiq-gold transition-colors">Partner Network<span className="text-xs ml-1">↗</span></NavLink></li>
+            <li><NavLink to="/blog" className="group inline-flex items-center hover:text-optiq-gold transition-colors duration-300">Blog Insights<span className="text-xs ml-1 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></NavLink></li>
+            <li><a href="/#section-faq" className="group inline-flex items-center hover:text-optiq-gold transition-colors duration-300">FAQ / Inquiries<span className="text-xs ml-1 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></a></li>
+            <li><NavLink to="/process" className="group inline-flex items-center hover:text-optiq-gold transition-colors duration-300">Standard Protocols<span className="text-xs ml-1 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></NavLink></li>
+            <li><NavLink to="/about" className="group inline-flex items-center hover:text-optiq-gold transition-colors duration-300">Partner Network<span className="text-xs ml-1 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span></NavLink></li>
           </ul>
         </div>
 
@@ -65,14 +65,14 @@ export default function Footer() {
           </h4>
           <ul className="space-y-4 text-[14px] font-[450] text-slate-gray">
             <li>
-              <a href="mailto:hello.optiq@gmail.com" className="hover:text-optiq-gold transition-colors flex items-center gap-2 text-white">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <a href="mailto:hello.optiq@gmail.com" className="group hover:text-optiq-gold transition-colors duration-300 flex items-center gap-2 text-white">
+                <svg className="transition-transform duration-300 group-hover:scale-110" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                 hello.optiq@gmail.com
               </a>
             </li>
             <li>
-              <a href="tel:+919084075XXX" className="hover:text-optiq-gold transition-colors flex items-center gap-2 text-white">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <a href="tel:+919084075XXX" className="group hover:text-optiq-gold transition-colors duration-300 flex items-center gap-2 text-white">
+                <svg className="transition-transform duration-300 group-hover:scale-110" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                 +91 9084075XXX
               </a>
             </li>
@@ -92,9 +92,9 @@ export default function Footer() {
           <div className="text-white font-medium mr-4">
             © {currentYear} Optiq Solutions
           </div>
-          <NavLink to="/" className="hover:underline">Global Privacy Policy</NavLink>
-          <NavLink to="/" className="hover:underline">Terms of Use</NavLink>
-          <NavLink to="/" className="hover:underline">Privacy Choices</NavLink>
+          <NavLink to="/" className="hover:text-optiq-gold transition-colors duration-300">Global Privacy Policy</NavLink>
+          <NavLink to="/" className="hover:text-optiq-gold transition-colors duration-300">Terms of Use</NavLink>
+          <NavLink to="/" className="hover:text-optiq-gold transition-colors duration-300">Privacy Choices</NavLink>
         </div>
 
         {/* Locale & Social & Currency */}
@@ -106,10 +106,10 @@ export default function Footer() {
               <button
                 key={code}
                 onClick={() => setCurrency(code)}
-                className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+                className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer hover:scale-105 ${
                   currency === code
-                    ? 'bg-white text-ink-black shadow-sm'
-                    : 'text-white/60 hover:text-white'
+                    ? 'bg-optiq-gold text-ink-black shadow-sm'
+                    : 'text-white/60 hover:text-optiq-gold hover:bg-optiq-gold/10'
                 }`}
               >
                 {code}
@@ -118,28 +118,28 @@ export default function Footer() {
           </div>
 
           {/* Country/Language Selector Pill */}
-          <button className="flex items-center justify-between gap-4 border border-white/40 radius-pill px-6 py-2 text-[14px] text-white hover:bg-white/10 transition-colors w-full sm:w-auto">
+          <button className="flex items-center justify-between gap-4 border border-white/40 radius-pill px-6 py-2 text-[14px] text-white hover:bg-optiq-gold/10 hover:border-optiq-gold hover:text-optiq-gold transition-all duration-300 w-full sm:w-auto">
             <span>India - English</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
 
           {/* Social Icons */}
           <div className="flex items-center gap-4">
-            <a href="#" className="w-10 h-10 radius-circle border border-white/40 flex items-center justify-center hover:bg-white/10 transition-colors">
+            <a href="#" className="group w-10 h-10 radius-circle border border-white/40 flex items-center justify-center hover:bg-optiq-gold/10 hover:border-optiq-gold hover:text-optiq-gold transition-all duration-300">
               <span className="sr-only">LinkedIn</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              <svg className="transition-transform duration-300 group-hover:scale-110" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
             </a>
-            <a href="#" className="w-10 h-10 radius-circle border border-white/40 flex items-center justify-center hover:bg-white/10 transition-colors">
+            <a href="#" className="group w-10 h-10 radius-circle border border-white/40 flex items-center justify-center hover:bg-optiq-gold/10 hover:border-optiq-gold hover:text-optiq-gold transition-all duration-300">
               <span className="sr-only">Facebook</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              <svg className="transition-transform duration-300 group-hover:scale-110" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
             </a>
-            <a href="#" className="w-10 h-10 radius-circle border border-white/40 flex items-center justify-center hover:bg-white/10 transition-colors">
+            <a href="#" className="group w-10 h-10 radius-circle border border-white/40 flex items-center justify-center hover:bg-optiq-gold/10 hover:border-optiq-gold hover:text-optiq-gold transition-all duration-300">
               <span className="sr-only">X</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
+              <svg className="transition-transform duration-300 group-hover:scale-110" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
             </a>
-            <a href="#" className="w-10 h-10 radius-circle border border-white/40 flex items-center justify-center hover:bg-white/10 transition-colors">
+            <a href="#" className="group w-10 h-10 radius-circle border border-white/40 flex items-center justify-center hover:bg-optiq-gold/10 hover:border-optiq-gold hover:text-optiq-gold transition-all duration-300">
               <span className="sr-only">YouTube</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+              <svg className="transition-transform duration-300 group-hover:scale-110" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
             </a>
           </div>
         </div>
