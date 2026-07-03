@@ -19,13 +19,36 @@ export default function Contact() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!validate()) return;
     setStatus('submitting');
-    // Simulate async submission
-    setTimeout(() => {
-      setStatus('success');
-    }, 1500);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          access_key: "c5995066-5180-495e-a8db-e05694982983",
+          name: formData.entity,
+          email: formData.email,
+          message: formData.message,
+          subject: `New Consultation Request from ${formData.entity}`
+        })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setStatus('success');
+      } else {
+        setStatus('error');
+      }
+    } catch (err) {
+      console.error("Form submission error:", err);
+      setStatus('error');
+    }
   };
 
   return (
@@ -114,6 +137,12 @@ export default function Contact() {
                 {errors.message && <span className="text-sm text-signal-orange mt-2">{errors.message}</span>}
               </div>
               
+              {status === 'error' && (
+                <div className="p-4 bg-signal-orange/10 border border-signal-orange text-signal-orange text-xs font-semibold uppercase tracking-wider">
+                  Transmission failed. Please try again or contact us directly.
+                </div>
+              )}
+
               <button
                 type="button"
                 onClick={handleSubmit}
