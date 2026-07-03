@@ -8,6 +8,7 @@ export default function Contact() {
   const [formData, setFormData] = useState({ entity: '', email: '', message: '' });
   const [status, setStatus] = useState<FormStatus>('idle');
   const [errors, setErrors] = useState<{ entity?: string; email?: string; message?: string }>({});
+  const [submissionError, setSubmissionError] = useState<string>('');
 
   const validate = () => {
     const newErrors: typeof errors = {};
@@ -22,6 +23,7 @@ export default function Contact() {
   const handleSubmit = async () => {
     if (!validate()) return;
     setStatus('submitting');
+    setSubmissionError('');
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -44,10 +46,12 @@ export default function Contact() {
         setStatus('success');
       } else {
         setStatus('error');
+        setSubmissionError(data.message || 'Submission failed.');
       }
     } catch (err) {
       console.error("Form submission error:", err);
       setStatus('error');
+      setSubmissionError('Network error. Please try again later.');
     }
   };
 
@@ -139,7 +143,7 @@ export default function Contact() {
               
               {status === 'error' && (
                 <div className="p-4 bg-signal-orange/10 border border-signal-orange text-signal-orange text-xs font-semibold uppercase tracking-wider">
-                  Transmission failed. Please try again or contact us directly.
+                  Transmission failed: {submissionError}
                 </div>
               )}
 
