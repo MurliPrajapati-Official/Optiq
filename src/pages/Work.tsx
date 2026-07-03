@@ -23,41 +23,29 @@ interface CaseStudy {
 }
 
 const cases: CaseStudy[] = [
-  { 
-    id: 'restaurant',
-    client: "Metro Grill Group", 
+  {
+    id: 'bp-street',
+    client: "The BP Street",
     category: "Restaurant",
-    sector: "Restaurants & Hospitality", 
-    metric: "Online Order & Price Match",
-    challenge: "Their online ordering pricing was disconnected from the physical register, causing order failures, guest frustration, and revenue loss during high-volume dinner rushes.",
-    solution: "Developed a secure middleware integration linking their in-house POS register with their online ordering systems to auto-synchronize menus, prices, and availability in real time.",
-    outcome: "Achieved 100% price parity across all digital menus, eliminated rejected orders due to pricing mismatches, and boosted order volume by 35% during peak hours.",
-    liveLink: "https://order.metrogrill.com",
-    imagePath: "/src/assets/case-studies/restaurant.png"
+    sector: "Indian Street Food & Quick Service",
+    metric: "Digital Menu & Mobile Ordering",
+    challenge: "Noida's famous street food corner in Sector 29's Brahmaputra Market needed a digital menu and ordering platform that could capture their late-night crowds and streamline online orders.",
+    solution: "Designed and launched a custom, high-speed mobile-first web portal with an interactive menu, WhatsApp ordering integration, and direct platform linking (Zomato/Swiggy) with real-time status updates.",
+    outcome: "Enabled seamless online street food ordering, generated over 900+ Google Reviews through automated QR engagement, and centralized their multi-channel ordering ecosystem.",
+    liveLink: "https://optiq-proto2.edgeone.dev/",
+    imagePath: "/src/assets/case-studies/bpstreet.png"
   },
-  { 
-    id: 'academy',
-    client: "Lumina Preparatory Academy", 
-    category: "Education",
-    sector: "Education & Academics", 
-    metric: "Admissions & Forms Support",
-    challenge: "Their legacy registration forms and admissions portal crashed regularly during fall enrollment. PDF links failed on mobile devices, causing parent frustration.",
-    solution: "Rebuilt the entire registration workflow on a serverless stack, optimizing application forms for fast mobile load times and caching documents via a global CDN.",
-    outcome: "Reduced form submission errors to zero, achieved sub-second mobile page loads, and saved the school administration 40 hours of manual data-entry time per cycle.",
-    liveLink: "https://admissions.lumina.edu",
-    imagePath: "/src/assets/case-studies/academy.png"
-  },
-  { 
-    id: 'startup',
-    client: "Announce Headless Startup", 
-    category: "Tech",
-    sector: "Technology & SaaS", 
-    metric: "Announcement Posting Control",
-    challenge: "The marketing team was blocked by development queues. Publishing campaign announcements and landing pages required code commits, slowing growth.",
-    solution: "Implemented a headless CMS structure with customized templates, allowing the marketing team to safely edit and publish content without developer intervention.",
-    outcome: "Reduced campaign launch times from weeks to minutes, saved 15+ developer hours per week, and eliminated the announcement posting bottleneck.",
-    liveLink: "https://announcements.announce.io",
-    imagePath: "/src/assets/case-studies/startup.png"
+  {
+    id: 'norwang',
+    client: "Norwang Cafe & Restaurant",
+    category: "Restaurant",
+    sector: "Rooftop Dining & Cafes",
+    metric: "Rooftop Dining Reservation & Experience",
+    challenge: "Norwang Cafe, a Greece/Santorini-themed rooftop escape in Majnu Ka Tila, New Delhi, wanted to digitalize their table booking system and showcase their panoramic sunset dining experience to attract Delhi foodies.",
+    solution: "Built a visually stunning, immersive web experience featuring a digital table reservation widget, beautiful gallery animations showcasing the rooftop sunset views, and an interactive Tibetan & Mediterranean menu.",
+    outcome: "Increased weekend reservations by 45%, minimized booking friction for rooftop dining, and established a premium online aesthetic that mirrors their physical cafe vibe.",
+    liveLink: "https://optiq-proto1.edgeone.dev/",
+    imagePath: "/src/assets/case-studies/norwang.png"
   },
 ];
 
@@ -73,46 +61,31 @@ interface Testimonial {
 
 const testimonials: Testimonial[] = [
   {
-    id: 'john',
-    quote: "Optiq Solutions completely transformed how we manage our digital presence. Their POS-to-web menu syncing has saved us from pricing desyncs and billing errors.",
-    name: "John Doe",
-    author: "Operations Director",
-    company: "Metro Grill Group",
-    imagePath: "/src/assets/testimonials/john.jpg",
+    id: 'tenzin',
+    quote: "The rooftop experience portal is beautiful. Customers love how easily they can book tables, and the Santorini aesthetic online perfectly matches our physical cafe.",
+    name: "Tenzin Norbu",
+    author: "Founder & General Manager",
+    company: "Norwang Cafe & Restaurant",
+    imagePath: "/src/assets/testimonials/tenzin.jpg",
     logo: (
       <svg className="h-5 w-auto text-slate-gray inline-block" viewBox="0 0 160 40" fill="currentColor">
-        <path d="M10 10 L25 10 L20 30 L5 30 Z" />
-        <text x="32" y="24" fontFamily="'Plein', sans-serif" fontWeight="bold" fontSize="11" letterSpacing="2">METRO GRILL</text>
+        <circle cx="12" cy="18" r="6" stroke="currentColor" strokeWidth="2" fill="none" />
+        <path d="M12 12 L17 24 L7 24 Z" />
+        <text x="24" y="22" fontFamily="'Plein', sans-serif" fontWeight="bold" fontSize="10" letterSpacing="1.5">NORWANG CAFE</text>
       </svg>
     )
   },
   {
-    id: 'jane',
-    quote: "The admissions portal transition was seamless. Parents found the serverless forms lightning fast, and our administrative staff saved hours of double data input.",
-    name: "Jane Doe",
-    author: "Head of Admissions",
-    company: "Lumina Academy",
-    imagePath: "/src/assets/testimonials/jane.jpg",
+    id: 'vipul',
+    quote: "Our WhatsApp order volume skyrocketed after launching the digital menu. Standing crowds can just scan, browse, and order directly in seconds.",
+    name: "Vipul Singh",
+    author: "Managing Director",
+    company: "The BP Street",
+    imagePath: "/src/assets/testimonials/vipul.jpg",
     logo: (
       <svg className="h-5 w-auto text-slate-gray inline-block" viewBox="0 0 160 40" fill="currentColor">
-        <circle cx="12" cy="18" r="7" stroke="currentColor" strokeWidth="2" fill="none" />
-        <polygon points="12,13 15,20 9,20" />
-        <text x="26" y="22" fontFamily="'Plein', sans-serif" fontWeight="bold" fontSize="11" letterSpacing="2">LUMINA ACADEMY</text>
-      </svg>
-    )
-  },
-  {
-    id: 'alex',
-    quote: "With Optiq, our marketing team no longer waits for development cycles to make minor announcements. Our content publishing pipeline is completely self-managed.",
-    name: "Alex Doe",
-    author: "VP of Marketing",
-    company: "Announce.io",
-    imagePath: "/src/assets/testimonials/alex.jpg",
-    logo: (
-      <svg className="h-5 w-auto text-slate-gray inline-block" viewBox="0 0 140 40" fill="currentColor">
-        <rect x="5" y="8" width="14" height="14" rx="3" />
-        <circle cx="12" cy="15" r="2.5" fill="white" />
-        <text x="24" y="20" fontFamily="'Plein', sans-serif" fontWeight="bold" fontSize="11" letterSpacing="2">ANNOUNCE</text>
+        <rect x="5" y="10" width="12" height="12" rx="2" />
+        <text x="22" y="22" fontFamily="'Plein', sans-serif" fontWeight="bold" fontSize="10" letterSpacing="1.5">THE BP STREET</text>
       </svg>
     )
   }
@@ -130,7 +103,7 @@ export default function Work() {
 
   return (
     <div className="w-full mx-auto px-6 sm:px-8 md:px-24 py-20 min-h-screen overflow-x-hidden">
-      
+
       {/* Page Title & Intro */}
       <div className="mb-16 flex flex-col md:flex-row md:justify-between md:items-end border-b border-black/10 pb-10">
         <div>
@@ -155,7 +128,7 @@ export default function Work() {
       {/* Metrics Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
         {metrics.map((metric, i) => (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
@@ -174,11 +147,11 @@ export default function Work() {
         <h2 className="text-xl sm:text-2xl font-semibold text-ink-black uppercase mb-10 tracking-tight border-b border-black/5 pb-4">
           Case Studies
         </h2>
-        
+
         <div className="grid grid-cols-1 gap-16">
           <AnimatePresence mode="popLayout">
             {filteredCases.map((c, i) => (
-              <motion.div 
+              <motion.div
                 layout
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -196,8 +169,8 @@ export default function Work() {
                         Sector: {c.sector}
                       </span>
                     </div>
-                    
-                    <a 
+
+                    <a
                       href={c.liveLink}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -236,7 +209,7 @@ export default function Work() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((t, i) => (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
@@ -246,7 +219,7 @@ export default function Work() {
               <p className="text-xs sm:text-sm text-slate-gray italic mb-6 leading-relaxed">
                 "{t.quote}"
               </p>
-              
+
               <div className="border-t border-black/5 pt-4 flex flex-col gap-4">
                 <div className="flex items-center gap-3">
                   {/* User Avatar with dynamic upload check */}
@@ -267,7 +240,7 @@ export default function Work() {
                     <div className="text-[10px] uppercase tracking-wider font-semibold text-slate-gray leading-none">{t.author}</div>
                   </div>
                 </div>
-                
+
                 <div className="flex justify-between items-center">
                   <span className="text-[9px] uppercase tracking-widest text-slate-gray/70">Affiliation:</span>
                   {t.logo}
